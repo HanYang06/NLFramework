@@ -84,6 +84,7 @@ npm 只允许给**已经存在**的包配置 Trusted Publisher，也不能用 Gi
    ```
 
    `name` 用新包名，`version` 用 `0.0.0-bootstrap.0`。
+
 3. 立即按上一节给新包配置 Trusted Publisher（需要再一次 2FA），并用 `npm trust list <包名>` 确认指向 `HanYang06/NLFramework` 的 `release.yml`。之后正式版本由 release workflow 用 OIDC 发布并更新 `latest`。
 4. 发 tag 前先确认这次有没有新增包。`publish-release` 按顺序发布，前面的包成功后新包才失败会留下半发布状态；已发布的版本会跳过，workflow 可以重跑收尾，但不要把它当作预检。
 
