@@ -98,6 +98,7 @@
 | [history/releases/v0.1.0-alpha.md](history/releases/v0.1.0-alpha.md)     | 首个公开 alpha 的发布说明。                |
 | [history/releases/v0.1.0-alpha.2.md](history/releases/v0.1.0-alpha.2.md) | 0.1.0-alpha.2 的发布说明。                 |
 | [history/releases/v0.1.0-alpha.3.md](history/releases/v0.1.0-alpha.3.md) | 0.1.0-alpha.3 的发布说明。                 |
+| [history/releases/v0.1.0-alpha.4.md](history/releases/v0.1.0-alpha.4.md) | 0.1.0-alpha.4 的发布说明。                 |
 
 ### skills/ — 给外部 AI 的 Skill
 

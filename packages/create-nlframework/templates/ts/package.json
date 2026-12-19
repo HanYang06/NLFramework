@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hanyang06/nlframework": "0.1.0-alpha.3"
+    "@hanyang06/nlframework": "0.1.0-alpha.4"
   },
   "devDependencies": {
     "typescript": "^5.9.2",
