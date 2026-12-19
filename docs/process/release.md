@@ -1,6 +1,6 @@
 # 发布与 npm 包
 
-发版的步骤、包顺序与注意事项。已发布版本与当前状态只看 [status.md](../status.md)，各版本说明见 [history/releases/](../history/releases/v0.1.0-alpha.3.md)，待办在 [backlog.md](../backlog.md)。
+发版的步骤、包顺序与注意事项。已发布版本与当前状态只看 [status.md](../status.md)，各版本说明见 [history/releases/](../history/releases/v0.1.0-alpha.4.md)，待办在 [backlog.md](../backlog.md)。
 
 ## 包与版本
 
@@ -71,6 +71,23 @@ npm trust github create-nlframework --file release.yml --repo HanYang06/NLFramew
 ```
 
 配置 Trusted Publisher 本身需要账号登录并过一次 2FA；配好之后每次发布不再需要。也可以在 npmjs.com 对应包的 Settings → Trusted Publisher 里配置。
+
+### 首次发布一个新包
+
+npm 只允许给**已经存在**的包配置 Trusted Publisher，也不能用 GitHub OIDC 完成第一次发布。因此新增包（例如 alpha.4 的 `@hanyang06/nlframework`）要先用维护者账号做一次引导，再交给 release workflow：
+
+1. 用 `npm login --auth-type=web` 登录，确认 `npm whoami` 是 `hanyang06`。
+2. 在一个临时目录用同名 package.json 发布一个占位版本，**不要占用正式版本号，也不要打 `latest`**：
+
+   ```bash
+   npm publish --access public --tag bootstrap
+   ```
+
+   `name` 用新包名，`version` 用 `0.0.0-bootstrap.0`。
+3. 立即按上一节给新包配置 Trusted Publisher（需要再一次 2FA），并用 `npm trust list <包名>` 确认指向 `HanYang06/NLFramework` 的 `release.yml`。之后正式版本由 release workflow 用 OIDC 发布并更新 `latest`。
+4. 发 tag 前先确认这次有没有新增包。`publish-release` 按顺序发布，前面的包成功后新包才失败会留下半发布状态；已发布的版本会跳过，workflow 可以重跑收尾，但不要把它当作预检。
+
+2026-12-19 的 `@hanyang06/nlframework` 按此流程引导：`0.0.0-bootstrap.0` 只用于占位，正式 alpha.4 由 workflow 发布。
 
 ### 发一个版本的步骤
 

@@ -78,6 +78,10 @@ describe("发布说明生成", () => {
     for (const heading of ["安装", "变更", "升级须知", "验证", "已知问题", "贡献者", "完整变更"]) {
       expect(result.markdown).toContain("## " + heading);
     }
+    expect(result.markdown).toContain("npm i @hanyang06/nlframework@0.1.0-alpha.2");
+    expect(result.markdown).toContain(
+      "npm i @hanyang06/engine@0.1.0-alpha.2 @hanyang06/sdk@0.1.0-alpha.2 @hanyang06/protocol@0.1.0-alpha.2",
+    );
     expect(result.markdown).toContain(
       "[" + "v0.1.0-alpha...v0.1.0-alpha.2" + "](" + REPO + "/compare/v0.1.0-alpha...v0.1.0-alpha.2)",
     );
